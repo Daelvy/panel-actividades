@@ -130,3 +130,6 @@ footer {
     transition: none;
   }
 }
+.hecha {
+  text-decoration: line-through;
+}
