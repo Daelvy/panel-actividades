@@ -1,9 +1,5 @@
 // Lista de tareas
-const tareas = [
-  { titulo: "Comprar café", prioridad: "alta", estado: "pendiente" },
-  { titulo: "Leer", prioridad: "baja", estado: "completada" },
-];
-
+let tareas = [];
 // Validar el título
 function esTituloValido(titulo) {
   return titulo.length >= 3 && titulo.length <= 80;
@@ -117,4 +113,22 @@ lista.addEventListener("click", (e) => {
   }
 });
 
-renderTareas();
+// Cargar las tareas desde el archivo JSON
+async function cargarTareas() {
+  try {
+    const respuesta = await fetch("datos/actividades.json");
+
+    if (!respuesta.ok) {
+      throw new Error("No se pudo cargar");
+    }
+
+    tareas = await respuesta.json();
+    renderTareas();
+
+  } catch (error) {
+    lista.innerHTML = "";
+    aviso.textContent = "No se pudieron cargar las tareas. Intenta recargar.";
+  }
+}
+
+cargarTareas();
